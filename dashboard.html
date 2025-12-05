@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Bonjour {{ session.user }} 👋</h2>
+
+<h3>Mes codes d'accès</h3>
+
+<form method="POST" action="/generate">
+    <button type="submit">➕ Générer un code</button>
+</form>
+
+{% if codes %}
+<ul>
+  {% for c in codes %}
+    <li>
+        <strong>{{ c.code }}</strong>
+
+        <form method="POST" action="/share/{{ c.code }}">
+            <input type="text" name="username" placeholder="Partager avec...">
+            <button type="submit">Partager</button>
+        </form>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Aucun code généré pour l'instant.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Serrure NFC</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 Serrure NFC Connectée</h1>
+    <nav>
+        <a href="/">Accueil</a>
+
+        {% if session.get("user") %}
+            <a href="/dashboard">Mon espace</a>
+            <a href="/logout">Déconnexion</a>
+        {% else %}
+            <a href="/login">Connexion</a>
+            <a href="/signup">Créer un compte</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2025 - Contrôle d'accès NFC</p>
+</footer>
+
+</body>
+</html>

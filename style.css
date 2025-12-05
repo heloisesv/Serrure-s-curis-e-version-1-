@@ -1,0 +1,9 @@
+body { font-family: Arial; margin:0; background:#f3f3f3; }
+header { background:#222; color:white; padding:15px; }
+nav a { color:#fff; margin-right:10px; text-decoration:none; }
+main { padding:20px; }
+form { margin:15px 0; }
+input, button { padding:8px; margin-right:5px; }
+button { cursor:pointer; background:#222; color:white; border:none; }
+button:hover { opacity:.8; }
+ul li { margin-bottom:10px; }
